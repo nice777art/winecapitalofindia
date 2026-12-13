@@ -1,18 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://winecapitalofindia.com/</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://nice777art.github.io/winecapitalofindia/about.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nice777art.github.io/winecapitalofindia/farmers.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nice777art.github.io/winecapitalofindia/grape-to-glass.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nice777art.github.io/winecapitalofindia/grapes.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nice777art.github.io/winecapitalofindia/history.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nice777art.github.io/winecapitalofindia/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://winecapitalofindia.com/wineries.html</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://nice777art.github.io/winecapitalofindia/knowledge.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nice777art.github.io/winecapitalofindia/privacy.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nice777art.github.io/winecapitalofindia/regions.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://winecapitalofindia.com/visit.html</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://nice777art.github.io/winecapitalofindia/terms.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nice777art.github.io/winecapitalofindia/tourism.html</loc>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nice777art.github.io/winecapitalofindia/wineries.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://nice777art.github.io/winecapitalofindia/winery-grover-zampa.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nice777art.github.io/winecapitalofindia/winery-soma-vine-village.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nice777art.github.io/winecapitalofindia/winery-sula-vineyards.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nice777art.github.io/winecapitalofindia/winery-york-winery.html</loc>
+    <priority>0.7</priority>
   </url>
 </urlset>

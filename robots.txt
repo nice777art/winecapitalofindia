@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://winecapitalofindia.com/sitemap.xml
+Sitemap: https://nice777art.github.io/winecapitalofindia/sitemap.xml
