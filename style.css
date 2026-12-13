@@ -1,0 +1,544 @@
+/* Wine Capital of India: shared styles for all pages */
+
+:root {
+  --ground: #2a1523;
+  --paper: #f6f1e7;
+  --ink: #221a20;
+  --muted: #5f5159;
+  --ochre: #c4852a;
+  --ochre-hover: #d89a3e;
+  --rule: rgba(34, 26, 32, 0.18);
+  --rule-on-ground: rgba(246, 241, 231, 0.22);
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --text: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --pad: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--text);
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 400;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ochre);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(calc(100% - 2 * var(--pad)), 1120px);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  z-index: 20;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.5rem 1rem;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+/* ---------- Header and navigation ---------- */
+
+.site-header {
+  position: relative;
+  background: var(--ground);
+  color: var(--paper);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.1rem;
+}
+
+.brand {
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-variation-settings: "opsz" 48;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.nav a {
+  font-size: 0.95rem;
+  padding-block: 0.25rem;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.nav a:hover,
+.nav a[aria-current="page"] {
+  border-bottom-color: var(--ochre);
+}
+
+.nav-toggle {
+  display: none;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--paper);
+  background: none;
+  border: 1px solid var(--rule-on-ground);
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--ground);
+    border-top: 1px solid var(--rule-on-ground);
+    padding: 0.25rem var(--pad) 1rem;
+  }
+
+  .nav.is-open {
+    display: flex;
+  }
+
+  .nav a {
+    padding-block: 0.75rem;
+  }
+}
+
+/* ---------- Hero (home) ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--paper);
+}
+
+.hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding-block: clamp(3.5rem, 9vw, 7.5rem);
+}
+
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 350;
+  font-variation-settings: "opsz" 144;
+  font-size: clamp(2.6rem, 6vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.25rem;
+}
+
+.hero .lede {
+  color: rgba(246, 241, 231, 0.84);
+}
+
+.hero-art {
+  width: 100%;
+}
+
+@media (max-width: 860px) {
+  .hero .wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lede {
+  font-size: clamp(1.05rem, 1rem + 0.4vw, 1.3rem);
+  line-height: 1.55;
+  max-width: 34ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.85rem 1.35rem;
+  background: var(--ochre);
+  border: 1px solid var(--ochre);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.button:hover {
+  background: var(--ochre-hover);
+}
+
+.button--ghost {
+  background: transparent;
+  border-color: var(--rule-on-ground);
+  color: inherit;
+}
+
+.button--ghost:hover {
+  background: rgba(246, 241, 231, 0.08);
+}
+
+/* One page-load sequence, and only that */
+
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.rise:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.rise:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.section--rule {
+  border-top: 1px solid var(--rule);
+}
+
+.section h2,
+.cta h2 {
+  font-family: var(--display);
+  font-variation-settings: "opsz" 72;
+  font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin-bottom: 1.25rem;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.prose {
+  max-width: 62ch;
+}
+
+@media (max-width: 860px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The growing season is a true sequence, so it is the one place numbers appear */
+
+.stages {
+  list-style: none;
+  counter-reset: stage;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--ink);
+}
+
+.stages li {
+  counter-increment: stage;
+  padding: 1.25rem 1.5rem 0 0;
+}
+
+.stages li::before {
+  content: counter(stage);
+  display: block;
+  margin-bottom: 0.75rem;
+  font-family: var(--display);
+  font-size: 2.2rem;
+  font-variation-settings: "opsz" 72;
+  line-height: 1;
+  color: var(--ochre);
+}
+
+.stages h3 {
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-variation-settings: "opsz" 36;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.stages p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  .stages {
+    grid-template-columns: 1fr;
+  }
+
+  .stages li {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+}
+
+/* ---------- Closing band ---------- */
+
+.cta {
+  background: var(--ground);
+  color: var(--paper);
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+}
+
+.cta h2 {
+  max-width: 18ch;
+}
+
+.cta p {
+  max-width: 50ch;
+  color: rgba(246, 241, 231, 0.84);
+}
+
+/* ---------- Inner page heading ---------- */
+
+.page-head {
+  background: var(--ground);
+  color: var(--paper);
+  padding-block: clamp(3rem, 8vw, 5.5rem) clamp(2.5rem, 6vw, 4rem);
+}
+
+.page-head h1 {
+  font-family: var(--display);
+  font-weight: 350;
+  font-variation-settings: "opsz" 144;
+  font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+.page-head .lede {
+  color: rgba(246, 241, 231, 0.84);
+}
+
+/* ---------- Wineries ---------- */
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.entry h2 {
+  font-family: var(--display);
+  font-variation-settings: "opsz" 72;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1.1;
+}
+
+.entry p {
+  max-width: 60ch;
+}
+
+.facts {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1.5rem 0 0;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.facts dt {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.note {
+  max-width: 60ch;
+  margin-top: 2.5rem;
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  .entry {
+    grid-template-columns: 1fr;
+  }
+
+  .facts div {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+}
+
+/* ---------- Visit ---------- */
+
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.checklist li {
+  position: relative;
+  padding: 0.9rem 0 0.9rem 1.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.45rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--ochre);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--ground);
+  color: var(--paper);
+  padding-block: 3rem 1.75rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 2rem;
+}
+
+.footer-brand {
+  font-family: var(--display);
+  font-size: 1.3rem;
+  margin-bottom: 0.25rem;
+}
+
+.footer-title {
+  font-size: 0.95rem;
+  color: rgba(246, 241, 231, 0.7);
+  margin-bottom: 0.5rem;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.site-footer a {
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.copyright {
+  margin: 2.5rem 0 0;
+  font-size: 0.875rem;
+  color: rgba(246, 241, 231, 0.65);
+}
+
+@media (max-width: 720px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Motion preferences ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+
+  .button {
+    transition: none;
+  }
+}

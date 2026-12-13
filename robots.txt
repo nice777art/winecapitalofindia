@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://winecapitalofindia.com/sitemap.xml
